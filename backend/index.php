@@ -22,6 +22,13 @@ switch ($path) {
     case '/api/monthly':
         require_once 'api/monthly.php';
         break;
+    case '/api/auth':
+    case '/api/auth/login':
+    case '/api/auth/logout':
+    case '/api/auth/verify':
+    case '/api/auth/register':
+        require_once 'api/auth.php';
+        break;
     case '/api/inventory':
     case '/api/inventory/categories':
     case '/api/inventory/items':

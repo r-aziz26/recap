@@ -200,6 +200,27 @@ npx cap open ios
 - Session tersimpan di localStorage
 - Auto-logout tersedia di navigation bar
 
+### API Endpoints
+- `POST /api/auth/login` - User login
+- `POST /api/auth/logout` - User logout  
+- `POST /api/auth/verify` - Verify token
+- `POST /api/auth/register` - Register new user (admin only)
+
+### Database Schema
+```sql
+-- Users table for authentication
+CREATE TABLE users (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  username text UNIQUE NOT NULL,
+  password_hash text NOT NULL,
+  role text CHECK (role IN ('admin', 'user', 'manager')) DEFAULT 'user',
+  is_active boolean DEFAULT true,
+  last_login timestamptz,
+  created_at timestamptz DEFAULT now(),
+  updated_at timestamptz DEFAULT now()
+);
+```
+
 ## 📱 Mobile Features
 
 - **Splash Screen**: Logo dan branding saat app startup
