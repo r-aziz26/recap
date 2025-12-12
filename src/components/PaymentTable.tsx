@@ -18,7 +18,7 @@ const PaymentTable: React.FC<PaymentTableProps> = ({ data, months, onMonthToggle
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 shadow overflow-hidden sm:rounded-lg">
+    <div className="bg-white dark:bg-gray-800 shadow-sm overflow-hidden sm:rounded-xl border border-gray-200/50 dark:border-gray-700/50">
       <div className="px-4 py-5 sm:px-6 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center">
           {type === 'unitkerja' ? (
@@ -26,7 +26,7 @@ const PaymentTable: React.FC<PaymentTableProps> = ({ data, months, onMonthToggle
           ) : (
             <CreditCard className="w-5 h-5 text-green-600 dark:text-green-400 mr-2" />
           )}
-          <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white">
+          <h3 className="text-lg leading-6 font-semibold text-gray-900 dark:text-white">
             Data Pembayaran {type === 'unitkerja' ? 'Unit Kerja' : 'EDC & CCTV'}
           </h3>
         </div>
@@ -98,10 +98,10 @@ const PaymentTable: React.FC<PaymentTableProps> = ({ data, months, onMonthToggle
                   <td key={month.key} className="px-3 py-4 whitespace-nowrap text-center">
                     <button
                       onClick={() => onMonthToggle(item.id, month.key)}
-                      className={`inline-flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 transform hover:scale-110 ${
+                      className={`inline-flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 transform hover:scale-110 shadow-sm ${
                         item[month.key]
-                          ? 'bg-green-100 text-green-600 hover:bg-green-200 dark:bg-green-900 dark:text-green-300 dark:hover:bg-green-800'
-                          : 'bg-gray-100 text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-500 dark:hover:bg-gray-600'
+                          ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 shadow-lg'
+                          : 'bg-gray-100 text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-500 dark:hover:bg-gray-600 hover:shadow-md'
                       }`}
                     >
                       {item[month.key] ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
@@ -118,11 +118,13 @@ const PaymentTable: React.FC<PaymentTableProps> = ({ data, months, onMonthToggle
       </div>
       
       {data.length === 0 && (
-        <div className="text-center py-12">
+        <div className="text-center py-16">
           <div className="text-gray-500 dark:text-gray-400">
-            <Building2 className="mx-auto h-12 w-12 mb-4" />
-            <p className="text-lg font-medium">Belum ada data</p>
-            <p className="text-sm">Tambahkan data pembayaran untuk memulai</p>
+            <div className="mx-auto w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mb-4">
+              <Building2 className="h-8 w-8" />
+            </div>
+            <p className="text-xl font-semibold mb-2">Belum ada data</p>
+            <p className="text-sm text-gray-400">Tambahkan data pembayaran untuk memulai tracking</p>
           </div>
         </div>
       )}

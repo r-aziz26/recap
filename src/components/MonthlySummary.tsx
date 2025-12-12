@@ -93,23 +93,25 @@ const MonthlySummary: React.FC<MonthlySummaryProps> = ({ selectedYear }) => {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 overflow-hidden shadow rounded-lg">
+    <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm rounded-xl border border-gray-200/50 dark:border-gray-700/50">
       <div className="px-4 py-5 sm:p-6">
         <div className="flex items-center mb-4">
           <Calendar className="w-5 h-5 text-blue-600 dark:text-blue-400 mr-2" />
-          <h3 className="text-lg leading-6 font-medium text-gray-900 dark:text-white">
+          <h3 className="text-lg leading-6 font-semibold text-gray-900 dark:text-white">
             Rekap Bulanan {selectedYear}
           </h3>
         </div>
 
         {/* Total Summary Card */}
-        <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white mb-6">
+        <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white mb-6 shadow-lg">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-blue-100">Total Pendapatan {selectedYear}</p>
-              <p className="text-3xl font-bold">{formatCurrency(totalPendapatan)}</p>
+              <p className="text-3xl font-bold mt-1">{formatCurrency(totalPendapatan)}</p>
             </div>
-            <TrendingUp className="w-12 h-12 text-blue-200" />
+            <div className="p-3 bg-white/20 rounded-xl">
+              <TrendingUp className="w-8 h-8 text-white" />
+            </div>
           </div>
         </div>
 
@@ -133,7 +135,7 @@ const MonthlySummary: React.FC<MonthlySummaryProps> = ({ selectedYear }) => {
             </thead>
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
               {summaryData.map((item) => (
-                <tr key={item.month} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-150">
+                <tr key={item.month} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-200">
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
                     {item.monthName}
                   </td>
